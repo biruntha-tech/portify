@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
+import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../core/services/github_service.dart';
@@ -19,6 +20,7 @@ class GenerationScreen extends ConsumerStatefulWidget {
   final String linkedinUrl;
   final String primaryColor;
   final PortfolioTemplate template;
+  final String? profilePhotoPath;
 
   const GenerationScreen({
     super.key,
@@ -30,6 +32,7 @@ class GenerationScreen extends ConsumerStatefulWidget {
     required this.linkedinUrl,
     required this.primaryColor,
     required this.template,
+    this.profilePhotoPath,
   });
 
   @override
@@ -64,6 +67,27 @@ class _GenerationScreenState extends ConsumerState<GenerationScreen> {
 
       final fullRepoName = await github.createRepository(token, repoName);
 
+      String? githubImageUrl;
+      if (widget.profilePhotoPath != null) {
+        if (!mounted) return;
+        setState(() {
+          _status = 'Uploading profile photo...';
+          _progress = 0.4;
+        });
+        
+        final file = File(widget.profilePhotoPath!);
+        if (await file.exists()) {
+          final bytes = await file.readAsBytes();
+          // We push it to github as 'profile.png' or extract extension
+          final ext = widget.profilePhotoPath!.split('.').last.toLowerCase();
+          final fileName = 'profile.$ext';
+          
+          await github.pushFileAsBytes(token, fullRepoName, fileName, bytes, 'Add profile photo');
+          // GitHub pages relative path
+          githubImageUrl = fileName;
+        }
+      }
+
       if (!mounted) return;
       setState(() {
         _status = 'Pushing code to repository...';
@@ -78,6 +102,7 @@ class _GenerationScreenState extends ConsumerState<GenerationScreen> {
         githubUrl: widget.githubUrl,
         linkedinUrl: widget.linkedinUrl,
         primaryColor: widget.primaryColor,
+        profileImageUrl: githubImageUrl,
       );
 
       await github.pushFile(token, fullRepoName, 'index.html', htmlContent, 'Initial commit: Generate portfolio');

@@ -67,6 +67,31 @@ class GithubService {
     }
   }
 
+  /// Pushes raw bytes to the repository
+  Future<void> pushFileAsBytes(
+    String token,
+    String fullRepoName,
+    String path,
+    List<int> bytes,
+    String commitMessage,
+  ) async {
+    final url = Uri.parse('$_baseUrl/repos/$fullRepoName/contents/$path');
+    final base64Content = base64.encode(bytes);
+
+    final response = await http.put(
+      url,
+      headers: _getHeaders(token),
+      body: jsonEncode({
+        'message': commitMessage,
+        'content': base64Content,
+      }),
+    );
+
+    if (response.statusCode != 201 && response.statusCode != 200) {
+      throw Exception('Failed to push file: ${response.body}');
+    }
+  }
+
   /// Enables GitHub Pages for the repository
   Future<String> enablePages(String token, String fullRepoName) async {
     final url = Uri.parse('$_baseUrl/repos/$fullRepoName/pages');

@@ -14,6 +14,7 @@ class PortfolioTemplate {
     required String githubUrl,
     required String linkedinUrl,
     required String primaryColor,
+    String? profileImageUrl,
   }) generateHtml;
 
   const PortfolioTemplate({

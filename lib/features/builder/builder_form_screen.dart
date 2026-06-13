@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:io';
+import 'package:image_picker/image_picker.dart';
 import '../../core/templates/portfolio_template.dart';
 import '../../core/services/github_service.dart';
 import '../auth/login_screen.dart';
@@ -22,6 +24,7 @@ class _BuilderFormScreenState extends ConsumerState<BuilderFormScreen> {
   final _githubController = TextEditingController();
   final _linkedinController = TextEditingController();
   
+  File? _profilePhoto;
   String _selectedColor = '#3b82f6'; // Default to blue
 
   final List<Map<String, String>> _themeColors = [
@@ -64,6 +67,16 @@ class _BuilderFormScreenState extends ConsumerState<BuilderFormScreen> {
     }
   }
 
+  Future<void> _pickProfilePhoto() async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    if (pickedFile != null) {
+      setState(() {
+        _profilePhoto = File(pickedFile.path);
+      });
+    }
+  }
+
   @override
   void dispose() {
     _nameController.dispose();
@@ -88,6 +101,35 @@ class _BuilderFormScreenState extends ConsumerState<BuilderFormScreen> {
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
+            // ── Profile Photo ──────────────────────────────────────
+            Center(
+              child: GestureDetector(
+                onTap: _pickProfilePhoto,
+                child: Stack(
+                  alignment: Alignment.bottomRight,
+                  children: [
+                    CircleAvatar(
+                      radius: 50,
+                      backgroundColor: Colors.blue.shade100,
+                      backgroundImage: _profilePhoto != null ? FileImage(_profilePhoto!) : null,
+                      child: _profilePhoto == null 
+                          ? const Icon(Icons.person, size: 50, color: Colors.blue)
+                          : null,
+                    ),
+                    Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: const BoxDecoration(
+                        color: Colors.blue,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(Icons.add_a_photo, size: 18, color: Colors.white),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+
             TextFormField(
               controller: _nameController,
               decoration: const InputDecoration(
@@ -188,6 +230,7 @@ class _BuilderFormScreenState extends ConsumerState<BuilderFormScreen> {
                         linkedinUrl: _linkedinController.text,
                         primaryColor: _selectedColor,
                         template: widget.template,
+                        profilePhotoPath: _profilePhoto?.path,
                       ),
                     ),
                   );

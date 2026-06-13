@@ -7,7 +7,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Trendy Grid Layout',
     category: 'Creative',
     imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -255,6 +255,7 @@ final List<PortfolioTemplate> appTemplates = [
     <div class="container">
         <div class="bento-grid">
             <div class="bento-card profile-card">
+                ${profileImageUrl != null && profileImageUrl!.isNotEmpty ? '<img src="$profileImageUrl" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary); margin-bottom: 1rem; box-shadow: 0 0 20px var(--primary-glow);">' : ''}
                 <h1>Hi, I'm <br><span>${name}</span></h1>
                 <p>${bio}</p>
             </div>
@@ -309,7 +310,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Dark & Monospace',
     category: 'Animated',
     imageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -519,7 +520,10 @@ final List<PortfolioTemplate> appTemplates = [
                     <span class="prompt-symbol">➜ ~</span>
                     <span class="cmd-text">whoami</span>
                 </div>
-                <div class="cmd-output" style="font-weight: bold; color: white;">${name}</div>
+                <div class="cmd-output" style="font-weight: bold; color: white;">
+                    ${profileImageUrl != null && profileImageUrl!.isNotEmpty ? '<img src="$profileImageUrl" style="width: 100px; height: 100px; border-radius: 8px; margin-bottom: 10px; display: block; border: 2px solid var(--terminal-border);">' : ''}
+                    ${name}
+                </div>
             </div>
 
             <div class="command-block">
@@ -656,7 +660,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Vibrant Glassmorphism',
     category: 'Creative',
     imageUrl: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -893,6 +897,7 @@ final List<PortfolioTemplate> appTemplates = [
     
     <div class="glass-card" id="card">
         <div class="profile-header">
+            ${profileImageUrl != null && profileImageUrl!.isNotEmpty ? '<img src="$profileImageUrl" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; border: 4px solid rgba(255,255,255,0.2);">' : ''}
             <h1>${name}</h1>
             <p class="bio">${bio}</p>
         </div>
@@ -947,7 +952,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Minimal & Light',
     category: 'Minimal',
     imageUrl: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1220,7 +1225,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Soft Shadows',
     category: 'Minimal',
     imageUrl: 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1456,7 +1461,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Animated & Neon',
     category: 'Animated',
     imageUrl: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1695,7 +1700,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Animated Code Rain',
     category: 'Animated',
     imageUrl: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1884,7 +1889,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Corporate Minimal',
     category: 'Minimal',
     imageUrl: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2025,7 +2030,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Sidebar Navigation',
     category: 'Minimal',
     imageUrl: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2196,7 +2201,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Bold & Modern',
     category: 'Creative',
     imageUrl: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2357,7 +2362,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Sleek Dark Mode',
     category: 'Creative',
     imageUrl: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2507,7 +2512,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Academic / Formal',
     category: 'Minimal',
     imageUrl: 'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2622,7 +2627,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Glitch & Neon',
     category: 'Animated',
     imageUrl: 'https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2792,7 +2797,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Interactive Canvas',
     category: 'Animated',
     imageUrl: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3013,7 +3018,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Morphing Blobs',
     category: 'Animated',
     imageUrl: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3195,7 +3200,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Typing Effect',
     category: 'Animated',
     imageUrl: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3341,7 +3346,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: '3D Scroll',
     category: 'Animated',
     imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3505,7 +3510,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: '8-Bit Gaming',
     category: 'Creative',
     imageUrl: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3674,7 +3679,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Comic Book Style',
     category: 'Creative',
     imageUrl: 'https://images.unsplash.com/photo-1574169208507-84376144848b?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3832,7 +3837,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Bubbly UI',
     category: 'Creative',
     imageUrl: 'https://images.unsplash.com/photo-1518640467707-6811f4a6ab73?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -4013,7 +4018,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Neon Cyber',
     category: 'Creative',
     imageUrl: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -4184,7 +4189,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Advanced Glass',
     category: 'Creative',
     imageUrl: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -4351,7 +4356,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Serene & Calm',
     category: 'Minimal',
     imageUrl: 'https://images.unsplash.com/photo-1528722828814-77b9b83aafb2?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -4549,7 +4554,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'High Contrast',
     category: 'Minimal',
     imageUrl: 'https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -4733,7 +4738,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Document Layout',
     category: 'Minimal',
     imageUrl: 'https://images.unsplash.com/photo-1555448248-2571daf6344b?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -4905,7 +4910,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Apple Style',
     category: 'Minimal',
     imageUrl: 'https://images.unsplash.com/photo-1618761714954-0b8cd0026356?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5045,7 +5050,7 @@ final List<PortfolioTemplate> appTemplates = [
     type: 'Dual Layout',
     category: 'Minimal',
     imageUrl: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=400&q=80',
-    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor}) => '''
+    generateHtml: ({required name, required bio, required skills, required projects, required githubUrl, required linkedinUrl, required primaryColor, profileImageUrl}) => '''
 <!DOCTYPE html>
 <html lang="en">
 <head>
